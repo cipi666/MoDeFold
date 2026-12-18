@@ -17,9 +17,6 @@ Harbin Institute of Technology, Shenzhen
 
 </div>
 
-> **Release status**  
-> This repository currently contains the project overview. We are preparing the training and evaluation code for release.
-
 ## Overview
 
 A CT scan can contain low-dose noise, streak artifacts, or both. At the same time, the appearance of healthy tissue varies across CT, MRI, and PET. How can a single restoration model decide which image features to preserve and which to correct?
