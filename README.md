@@ -6,12 +6,12 @@
 
 **International Conference on Learning Representations (ICLR 2027)**
 
-[Ping Chen](https://openreview.net/profile?id=~Ping_Chen8)<sup>*</sup> · [Xiangming Wang](https://openreview.net/profile?id=~Xiangming_Wang1)<sup>*</sup> · [Yuxiang Jiang](https://openreview.net/profile?id=~Yuxiang_Jiang2) · [Yungeng Liu](https://openreview.net/profile?id=~Yungeng_Liu1)<br>
+[Ping Chen](https://openreview.net/profile?id=~Ping_Chen8)<sup>&#42;</sup> · [Xiangming Wang](https://openreview.net/profile?id=~Xiangming_Wang1)<sup>&#42;</sup> · [Yuxiang Jiang](https://openreview.net/profile?id=~Yuxiang_Jiang2) · [Yungeng Liu](https://openreview.net/profile?id=~Yungeng_Liu1)<br>
 [Yongyong Chen](https://openreview.net/profile?id=~Yongyong_Chen1)<sup>†</sup> · [Jie Liu](https://openreview.net/profile?id=~Jie_Liu12) · [Jingyong Su](https://openreview.net/profile?id=~Jingyong_Su3) · [Haijin Zeng](https://openreview.net/profile?id=~Haijin_Zeng1)<sup>†</sup>
 
 Harbin Institute of Technology, Shenzhen
 
-<sup>*</sup> Equal contribution &nbsp;&nbsp; <sup>†</sup> Corresponding authors
+<sup>&#42;</sup> Equal contribution &nbsp;&nbsp; <sup>†</sup> Corresponding authors
 
 [Method](#method) · [Benchmark Data](#benchmark-data) · [Results](#results) · [Citation](#citation)
 
