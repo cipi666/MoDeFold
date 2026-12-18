@@ -36,7 +36,7 @@ hf download General-Medical-AI/IMed-361M \
 
 **Preparing the restoration pairs.** IMed-361M provides the reference images. We generate degraded inputs offline and use the same pairs for all methods. For MRI we combine Fourier truncation with bicubic resampling. For CT we simulate Poisson–Gaussian noise and add directional streaks for HCC-TACE-Seg. Appendix D describes the simulation parameters and the 7:1:2 train/validation/test split.
 
-The source archives do not include the MoDeFold split files or generated pairs. After generating the degraded images, record the relative paths in each dataset's `dataset.json` using `clean_image` (or `image`) for the reference and `degraded_image` for the input.
+After generating the degraded images, record the relative paths in each dataset's `dataset.json` using `clean_image` (or `image`) for the reference and `degraded_image` for the input.
 
 **Prior pretraining only.** The two prior encoders also use `FLARE22.zip`, `MMWHS_CT.zip`, `MMWHS_MR.zip`, and `PAPILA.zip` from the same collection. The unfolding network is trained and evaluated on the four datasets listed in the command above.
 
