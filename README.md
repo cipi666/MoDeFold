@@ -13,19 +13,36 @@ Harbin Institute of Technology, Shenzhen
 
 <sup>*</sup> Equal contribution &nbsp;&nbsp; <sup>†</sup> Corresponding authors
 
-[Overview](#overview) · [Results](#results) · [Citation](#citation)
+[Method](#method) · [Benchmark Data](#benchmark-data) · [Results](#results) · [Citation](#citation)
 
 </div>
 
-## Overview
+## Method
 
-A CT scan can contain low-dose noise, streak artifacts, or both. At the same time, the appearance of healthy tissue varies across CT, MRI, and PET. How can a single restoration model decide which image features to preserve and which to correct?
+**MoDeFold** restores medical images with a shared unfolding network. Two contrastive objectives train a single image token to capture both imaging modality and degradation type. The token modulates modality-specific content features before vector quantization. Paired high-quality images provide clean reference codes during training. The model then fuses the continuous content features with the token to guide attention and restoration updates in both frequency branches.
 
-**MoDeFold** learns a joint representation of the imaging modality and the degradation, then uses it to adapt a structural prior before each image enters a shared unfolding network.
+## Benchmark Data
 
-1. **Learn what varies.** Two contrastive objectives supervise the same image token. One groups observations by imaging modality and the other by degradation type.
-2. **Adapt the content prior.** The token modulates modality-specific features before vector quantization. During training, paired clean images provide reference codes that guide this adaptation.
-3. **Guide the restoration updates.** The model fuses the continuous content features with the same token. The resulting condition guides channel attention and the correction at each unfolding stage in both frequency branches.
+### MoDeFold benchmark
+
+Sign in to Hugging Face and accept the access conditions on the [IMed-361M dataset page](https://huggingface.co/datasets/General-Medical-AI/IMed-361M). Download the four archives below from the [file list](https://huggingface.co/datasets/General-Medical-AI/IMed-361M/tree/main) or use the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/en/guides/cli).
+
+```bash
+hf auth login
+hf download General-Medical-AI/IMed-361M \
+  ACDC.zip BraTS2021.zip COVID19CTscans.zip HCC-TACE-Seg.zip \
+  --repo-type dataset --local-dir ./data/IMed-361M
+```
+
+**Preparing the restoration pairs.** IMed-361M provides the reference images. We generate degraded inputs offline and use the same pairs for all methods. For MRI we combine Fourier truncation with bicubic resampling. For CT we simulate Poisson–Gaussian noise and add directional streaks for HCC-TACE-Seg. Appendix D describes the simulation parameters and the 7:1:2 train/validation/test split.
+
+The source archives do not include the MoDeFold split files or generated pairs. After generating the degraded images, record the relative paths in each dataset's `dataset.json` using `clean_image` (or `image`) for the reference and `degraded_image` for the input.
+
+**Prior pretraining only.** The two prior encoders also use `FLARE22.zip`, `MMWHS_CT.zip`, `MMWHS_MR.zip`, and `PAPILA.zip` from the same collection. The unfolding network is trained and evaluated on the four datasets listed in the command above.
+
+### AMIR benchmark
+
+Download the preprocessed MRI super-resolution, CT denoising, and PET synthesis pairs from the [official AMIR repository](https://github.com/Yaziwel/All-In-One-Medical-Image-Restoration-via-Task-Adaptive-Routing#dataset) via [Google Drive](https://drive.google.com/drive/folders/12Qdkdms14Kfv3P60clyCURtnoFpLhFnX?usp=sharing) or [Baidu Netdisk](https://pan.baidu.com/s/1oBBG_Stcn7cfO8U49S146w?pwd=3x13) (access code `3x13`). Use the provided data splits and image pairs directly. The synthetic degradations above apply only to the MoDeFold benchmark.
 
 ## Results
 
